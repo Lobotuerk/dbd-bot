@@ -61,3 +61,13 @@ docs/_build/
 # PyBuilder
 target/
 
+# Data and models
+*.h5
+*.model
+*.npy
+*.pth
+*.pt
+data/
+datanew/
+.ipynb_checkpoints/
+

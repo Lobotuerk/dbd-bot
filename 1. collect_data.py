@@ -12,6 +12,9 @@ wm1     = [0,0,0,1,0,0]
 wizq    = [0,0,0,0,1,0]
 wder    = [0,0,0,0,0,1]
 
+WIDTH = 232
+HEIGHT = 232
+
 starting_value = 1
 while True:
     file_name = 'data/training_data-{}.npy'.format(starting_value)
@@ -21,7 +24,6 @@ while True:
         starting_value += 1
     else:
         print('File does not exist, starting fresh!',starting_value)
-
         break
 
 
@@ -33,16 +35,16 @@ def keys_to_output(keys, mouse, xpos):
         output = wctrl
     elif 1 in keys:
         output = wm1
-    elif 87 in keys:
-        if mouse > xpos:
+    elif 32 in keys:
+        output = space
+    else:
+        #key 87
+        if mouse - 10 > xpos:
             output = wder
-        elif mouse < xpos:
+        elif mouse + 10 < xpos:
             output = wizq
         else:
             output = w
-    else:
-        #key 32
-        output = space
     return output
 
 
@@ -65,9 +67,9 @@ def main(file_name, starting_value):
                 xpos = key_check()[1]
                 continue
             screen = grab_screen(region=(0,0,1920,1080))
-            last_time = time.time()
+            # last_time = time.time()
             # resize to something a bit more acceptable for a CNN
-            screen = cv2.resize(screen, (480,270))
+            screen = cv2.resize(screen, (WIDTH,HEIGHT))
             # run a color convert:
             screen = cv2.cvtColor(screen, cv2.COLOR_BGR2RGB)
 
@@ -81,22 +83,19 @@ def main(file_name, starting_value):
             # print(screen.shape)
 
             #print('loop took {} seconds'.format(time.time()-last_time))
-            last_time = time.time()
-##            cv2.imshow('window',cv2.resize(screen,(640,360)))
-##            if cv2.waitKey(25) & 0xFF == ord('q'):
-##                cv2.destroyAllWindows()
-##                break
+            # last_time = time.time()
+            # cv2.imshow('window',cv2.resize(screen,(640,360)))
+            # if cv2.waitKey(25) & 0xFF == ord('q'):
+            #     cv2.destroyAllWindows()
+            #     break
 
-            if len(training_data) % 100 == 0:
-                # print(len(training_data))
-
-                if len(training_data) == 500:
-                    path = os.path.join(file_name)
-                    np.save(path,training_data)
-                    print('SAVED')
-                    training_data = []
-                    starting_value += 1
-                    file_name = 'data/training_data-{}.npy'.format(starting_value)
+            if len(training_data) > 500:
+                path = os.path.join(file_name)
+                np.save(path,training_data)
+                print('SAVED')
+                training_data = []
+                starting_value += 1
+                file_name = 'data/training_data-{}.npy'.format(starting_value)
 
 
         keys = key_check()

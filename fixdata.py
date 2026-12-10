@@ -3,11 +3,21 @@ import time
 import os
 from random import shuffle
 choices = ['W', 'space', 'wctrl', 'wm1', 'wizq', 'wder']
-FILE_I_END = 78
+FILE_I_END = len(os.listdir('./data/'))
 
-WIDTH = 224
-HEIGHT = 224
-starting_value = 105
+WIDTH = 232
+HEIGHT = 232
+
+starting_value = 1
+while True:
+    file_name = 'datanew/training_data-{}.npy'.format(starting_value)
+
+    if os.path.isfile(file_name):
+        print('File exists, moving along',starting_value)
+        starting_value += 1
+    else:
+        print('File does not exist, starting fresh!',starting_value)
+        break
 
 w       = [1,0,0,0,0,0]
 space   = [0,1,0,0,0,0]
@@ -32,6 +42,7 @@ for count,i in enumerate(data_order):
         train_data = np.load(file_name, allow_pickle=True)
         print('training_data-{}.npy'.format(i), '{}/{}'.format(count,FILE_I_END), '{}'.format(hist))
         X = np.array([i[0] for i in train_data])
+        # print(X.shape)
         # X = X.reshape(X.shape[0],3,WIDTH,HEIGHT)
         Y = np.array([i[1] for i in train_data])
         # Y = np.delete(Y,[1,3,8],1)
@@ -43,21 +54,20 @@ for count,i in enumerate(data_order):
                 hist[0] += 1
             elif np.allclose(y,space):
                 spaces.append([x,y])
+                spaces.append([x,y])
+                spaces.append([x,y])
+                spaces.append([x,y])
+                spaces.append([x,y])
+                spaces.append([x,y])
+                spaces.append([x,y])
                 hist[1] += 1
             elif np.allclose(y,wctrl):
                 wctrls.append([x,y])
                 wctrls.append([x,y])
                 wctrls.append([x,y])
                 wctrls.append([x,y])
-                wctrls.append([x,y])
-                wctrls.append([x,y])
                 hist[2] += 6
             elif np.allclose(y,wm1):
-                wm1s.append([x,y])
-                wm1s.append([x,y])
-                wm1s.append([x,y])
-                wm1s.append([x,y])
-                wm1s.append([x,y])
                 wm1s.append([x,y])
                 wm1s.append([x,y])
                 wm1s.append([x,y])
